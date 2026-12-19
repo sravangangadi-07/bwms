@@ -1,0 +1,10 @@
+.print-bill{background:#fff;border:1px solid #94a3b8;padding:24px;margin:16px 0;font-size:14px;max-width:800px}
+.print-bill h2,.print-bill h3{margin:4px 0;text-align:center}.bill-head{text-align:center;margin-bottom:8px}
+.bill-meta{display:flex;justify-content:space-between;margin:8px 0}
+.print-bill table{margin:12px 0}.sign-row{display:flex;justify-content:space-between;margin-top:60px;font-size:13px}
+.diff{color:#b91c1c;font-weight:600}
+@media print{
+  .sidebar,.topbar,.no-print,.toast{display:none!important}
+  .content{padding:0!important}.shell{display:block}
+  body{background:#fff}.print-bill{border:0;margin:0;max-width:none;page-break-after:always;break-after:page}
+}

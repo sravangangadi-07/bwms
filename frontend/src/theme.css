@@ -1,0 +1,107 @@
+/* ===================== BWMS appearance, hover effects, responsive layout =====================
+   Sits on top of the existing CSS files. Light mode = current look. Dark mode = data-theme="dark" on <html>. */
+
+/* ---------- hover animations (light and dark) ---------- */
+html .sidebar a,html .stat,html button,html tbody tr,html a{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,filter .2s ease}
+html .sidebar a:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+html .stat:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,23,42,.18)}
+html button:not(:disabled):not(.lg-eye):not(.am-item):hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+html button:not(:disabled):active{transform:translateY(0);box-shadow:none}
+html tbody tr:hover{background-color:#eef2ff}
+@media (prefers-reduced-motion:reduce){html *{transition:none!important;animation:none!important}}
+
+/* ---------- header: Appearance menu, mobile menu button ---------- */
+html .topbar{position:sticky;top:0;z-index:10;gap:12px}
+html .topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+html .appearance{position:relative}
+html .appearance-btn{background:transparent;color:inherit;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer}
+html .appearance-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 10px 26px rgba(15,23,42,.18);padding:6px;z-index:60;display:flex;flex-direction:column;gap:2px}
+html .am-item{background:transparent;color:#1f2937;text-align:left;padding:8px 10px;border-radius:6px;font-size:14px;border:0;cursor:pointer}
+html .am-item:hover{background:#f1f5f9}
+html .am-item.sel{font-weight:600;color:#1d4ed8}
+html .menu-btn{display:none;background:transparent;color:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:18px;line-height:1.2;cursor:pointer}
+html .drawer-backdrop{display:none}
+html .sidebar{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+
+/* ---------- dark theme (screen only, so printed bills stay black on white) ---------- */
+@media screen{
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0b1220;color:#e2e8f0}
+html[data-theme="dark"] :is(h1,h2,h3,h4){color:#f1f5f9}
+html[data-theme="dark"] a{color:#93c5fd}
+html[data-theme="dark"] small{color:#94a3b8}
+html[data-theme="dark"] .sidebar{background:#0f172a;border-right:1px solid #1e293b}
+html[data-theme="dark"] .sidebar h3{color:#f1f5f9}
+html[data-theme="dark"] .sidebar a{color:#94a3b8}
+html[data-theme="dark"] .sidebar a.active,html[data-theme="dark"] .sidebar a:hover{background:#1e293b;color:#fff}
+html[data-theme="dark"] .topbar{background:#111827;border-bottom-color:#1f2937;color:#e2e8f0}
+html[data-theme="dark"] :is(.appearance-btn,.menu-btn){border-color:#475569}
+html[data-theme="dark"] .appearance-menu{background:#1e293b;border-color:#334155;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+html[data-theme="dark"] .am-item{color:#e2e8f0}
+html[data-theme="dark"] .am-item:hover{background:#334155}
+html[data-theme="dark"] .am-item.sel{color:#93c5fd}
+html[data-theme="dark"] :is(.card,.modal,.lg-card){background:#1e293b;color:#e2e8f0;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+html[data-theme="dark"] .modal-bg{background:rgba(0,0,0,.65)}
+html[data-theme="dark"] table{background:#1e293b;color:#e2e8f0}
+html[data-theme="dark"] th{background:#273449;color:#f1f5f9}
+html[data-theme="dark"] :is(th,td){border-bottom-color:#334155}
+html[data-theme="dark"] tbody tr:hover{background-color:#2b3a52}
+html[data-theme="dark"] :is(input,select,textarea){background:#0f172a;color:#e2e8f0;border-color:#475569}
+html[data-theme="dark"] ::placeholder{color:#64748b}
+html[data-theme="dark"] .stat{background:#1e293b;box-shadow:0 1px 8px rgba(0,0,0,.4)}
+html[data-theme="dark"] .stat:hover{box-shadow:0 12px 26px rgba(0,0,0,.55)}
+html[data-theme="dark"] .stat small{color:#94a3b8}
+html[data-theme="dark"] .badge{background:#334155;color:#e2e8f0}
+html[data-theme="dark"] .badge.ok{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .badge.warn{background:#78350f;color:#fde68a}
+html[data-theme="dark"] .bar{background:#334155}
+html[data-theme="dark"] :is(.error,.diff){color:#f87171}
+html[data-theme="dark"] .pager{color:#cbd5e1}
+/* bills are documents: keep them white and readable */
+html[data-theme="dark"] .print-bill{background:#fff;color:#1f2937;border-color:#94a3b8}
+html[data-theme="dark"] .print-bill table{background:#fff;color:#1f2937}
+html[data-theme="dark"] .print-bill th{background:#f1f5f9;color:#1f2937}
+html[data-theme="dark"] .print-bill :is(th,td){border-bottom-color:#e2e8f0}
+html[data-theme="dark"] .print-bill :is(h2,h3){color:#1f2937}
+html[data-theme="dark"] .print-bill tbody tr:hover{background-color:transparent}
+/* login page */
+html[data-theme="dark"] .lg-page{background:#0b1220}
+html[data-theme="dark"] .lg-hero{background:radial-gradient(circle at 8% 92%,#14532d99 0,transparent 40%),radial-gradient(circle at 96% 8%,#713f1266 0,transparent 34%),#0b1220}
+html[data-theme="dark"] .lg-brand h1{color:#bbf7d0}
+html[data-theme="dark"] .lg-tag{color:#94a3b8}
+html[data-theme="dark"] .lg-art{mix-blend-mode:normal;background:#fff;border-radius:18px;padding:6px}
+html[data-theme="dark"] .lg-chips span{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .lg-panel{background:linear-gradient(150deg,#052e16,#14532d)}
+html[data-theme="dark"] .lg-card h2{color:#bbf7d0}
+html[data-theme="dark"] :is(.lg-card label,.lg-sub,.lg-foot){color:#94a3b8}
+html[data-theme="dark"] .lg-error{background:#450a0a;color:#fecaca}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  html .sidebar{position:fixed;top:0;left:0;bottom:0;height:auto;width:250px;z-index:40;transform:translateX(-102%);transition:transform .25s ease;padding-top:16px}
+  html .sidebar.open{transform:translateX(0);box-shadow:0 0 30px rgba(0,0,0,.45)}
+  html .drawer-backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30}
+  html .menu-btn{display:inline-flex;align-items:center}
+  html .topbar{padding:10px 12px;gap:8px}
+  html .user-label{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+  html .content{padding:14px 12px}
+  html .tablewrap table{min-width:600px}
+  html .filters input,html .filters select{flex:1 1 150px;min-width:0}
+  html .print-bill{overflow-x:auto}
+  html .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  html .cards{grid-template-columns:1fr}
+  html .stat b{font-size:19px}
+  html .modal{padding:16px}
+  html .pager{flex-wrap:wrap}
+  html .content h2{font-size:20px}
+  html .appearance-btn{padding:6px 9px}
+}
+@media print{html :is(.drawer-backdrop,.appearance,.menu-btn){display:none!important}}
+
+/* ---------- Appearance menu on the login page ---------- */
+html .lg-page{position:relative}
+html .lg-appearance{position:absolute;top:14px;right:14px;z-index:5}
+html .lg-appearance .appearance-btn{background:rgba(255,255,255,.95);color:#14532d;border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.2)}

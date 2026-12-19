@@ -1,0 +1,23 @@
+.lg-page{display:flex;min-height:100vh;background:#fff}
+.lg-hero{flex:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 32px;text-align:center;
+  background:radial-gradient(circle at 8% 92%,#bbf7d0 0,transparent 38%),radial-gradient(circle at 96% 8%,#fef08a 0,transparent 32%),#fff}
+.lg-brand{display:flex;align-items:center;gap:12px;justify-content:center}
+.lg-brand h1{margin:0;font-size:28px;color:#14532d;line-height:1.2}
+.lg-logo-img{width:52px;height:52px;object-fit:contain;border-radius:50%}.lg-leaf{font-size:40px}
+.lg-tag{margin:0;color:#475569;font-size:15px;max-width:460px}
+.lg-art{width:100%;max-width:480px;max-height:56vh;object-fit:contain;mix-blend-mode:multiply}
+.lg-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lg-chips span{background:#dcfce7;color:#166534;padding:5px 12px;border-radius:999px;font-size:13px}
+.lg-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(150deg,#14532d,#15803d 55%,#22c55e)}
+.lg-card{background:#fff;width:100%;max-width:390px;padding:32px;border-radius:16px;box-shadow:0 12px 40px #0004;display:flex;flex-direction:column;gap:14px}
+.lg-card h2{margin:0;font-size:26px;color:#14532d}.lg-sub{margin:0 0 4px;color:#64748b;font-size:14px}
+.lg-card label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#334155}
+.lg-card input{padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;width:100%;box-sizing:border-box}
+.lg-card input:focus{outline:2px solid #22c55e55;border-color:#16a34a}
+.lg-pw{position:relative}.lg-pw input{padding-right:64px}
+.lg-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;color:#15803d;padding:6px 8px;font-size:13px;border:0;cursor:pointer}
+.lg-btn{padding:12px;border:0;border-radius:8px;color:#fff;font-size:16px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#15803d,#22c55e)}
+.lg-btn:hover{filter:brightness(1.07)}.lg-btn:disabled{opacity:.7;cursor:wait}
+.lg-error{margin:0;color:#b91c1c;background:#fee2e2;padding:8px 10px;border-radius:6px;font-size:14px}
+.lg-foot{text-align:center;color:#94a3b8;margin-top:4px}
+@media(max-width:800px){.lg-page{flex-direction:column}.lg-hero{flex:none;padding:18px}.lg-brand h1{font-size:21px}.lg-art{max-height:190px}.lg-chips{display:none}.lg-panel{padding:20px 14px}}

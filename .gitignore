@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+dist/
+target/
+# secrets: never commit these
+backend/local.properties
+.env
+.env.*
+frontend/.env
+# editor and system files
+.vscode/
+.idea/
+*.log
+.DS_Store
